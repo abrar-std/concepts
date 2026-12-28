@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mentiora homepage concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#0b5cf0;--deep:#0a47c2;--navy:#0c2233;--pink:#ffc9de;--rose:#8a1546;--white:#fff;--mist:#eef3fb;--soft:#4b6072;--line:#d5deea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#dfe6ee;color:var(--navy);font:16px/1.55 "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,blockquote,pre{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:600;line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
+/* presentation shell */
+.bar{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff;display:flex;gap:4px 20px;align-items:center;justify-content:space-between;padding:8px max(16px,3vw);font-size:14px;line-height:1.35}
+.bar a,.bar button{color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap;padding:0 4px}
+.bar nav{display:flex;gap:14px}
+.bar :focus-visible{outline-color:#fff}
+.shell{max-width:1340px;margin:auto;padding:0 max(16px,3vw)}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 48px;align-items:end;padding-block:clamp(24px,3.2vw,44px) clamp(20px,2.4vw,32px)}
+.intro h1{font-size:clamp(32px,4vw,50px)}
+.intro p{max-width:56ch;color:#33495b}
+.frame{border-radius:18px;overflow:clip;box-shadow:0 1px 0 #fff inset,0 30px 70px -30px #0c223380,0 0 0 1px #0c22331a;background:#fff}
+/* the mockup: sized by its own frame */
+.site{container-type:inline-size;background:#fff}
+.site section,.site header,.site footer{padding-inline:clamp(20px,5cqw,68px)}
+.hero{background:var(--blue);color:#fff;padding-bottom:0;position:relative}
+.top{display:flex;align-items:center;gap:28px;padding-block:20px}
+.word{font-weight:600;font-size:23px;letter-spacing:-.03em;margin-right:auto}
+.top ul{display:flex;gap:26px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;background:#fff;color:var(--deep);transition:background .15s,color .15s}
+.btn:hover{background:var(--pink);color:var(--navy)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffa6}
+.btn.line:hover{background:#ffffff24;color:#fff}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5cqw,72px);padding-block:clamp(26px,4.6cqw,62px) 0;align-items:start}
+.hero h2{font-size:clamp(40px,6.3cqw,82px);line-height:.98;letter-spacing:-.04em}
+.hero .lead{font-size:clamp(17px,1.55cqw,20px);line-height:1.5;margin-top:22px;max-width:44ch;color:#eaf1ff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* case file */
+.case{background:#fff;color:var(--navy);border-radius:20px 20px 0 0;padding:clamp(16px,1.9cqw,26px);padding-bottom:0;box-shadow:0 -10px 60px #06296e59}
+.tabs{display:flex;gap:6px;background:var(--mist);border-radius:12px;padding:5px;margin-bottom:18px}
+.tabs button{flex:1 1 0;min-height:44px;border-radius:9px;font-size:15px;font-weight:500;color:var(--soft);padding:4px 8px;line-height:1.2}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:0 1px 4px #0c223326}
+.ask{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:clamp(19px,1.8cqw,23px);font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.ask small{font-size:14px;font-weight:400;color:var(--soft);letter-spacing:0;white-space:nowrap}
+.trail{position:relative;margin-top:16px;padding-left:34px}
+.trail::before{content:"";position:absolute;left:9px;top:10px;bottom:0;width:3px;background:var(--blue);transform-origin:top;animation:grow .9s ease-out}
+.trail li{position:relative;padding:9px 0;animation:up .4s both;animation-delay:calc(var(--i)*.11s)}
+.trail li::before{content:"";position:absolute;left:-32px;top:13px;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
+.trail b{font-weight:600;display:block;line-height:1.35}
+.trail span{color:var(--soft);font-size:15px;line-height:1.4;display:block}
+.trail .rule{background:var(--pink);border-radius:12px;padding:13px 16px;margin:8px 0}
+.trail .rule::before{top:18px;border-color:var(--rose)}
+.trail .rule b,.trail .rule span{color:#4d0b28}
+.trail .last{background:var(--navy);color:#fff;border-radius:12px 12px 0 0;padding:15px 16px 20px;margin-top:8px}
+.trail .last::before{top:20px}
+.trail .last span{color:#c8d7e4}
+@keyframes grow{from{transform:scaleY(0)}}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+/* switch */
+.switch{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px 28px;padding-block:16px;flex-wrap:wrap}
+.switch p{flex:1 1 320px;font-size:15px;color:#d3dfe9;line-height:1.45}.switch strong{color:#fff;font-weight:600}
+.seg{display:flex;background:#ffffff1f;border-radius:12px;padding:4px}
+.seg button{min-height:44px;padding:0 18px;border-radius:9px;font-weight:500;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.seg :focus-visible{outline-color:#fff}
+.md{display:none;background:#fff;padding:clamp(24px,4cqw,56px) clamp(20px,5cqw,68px);font:14.5px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.site[data-view=ai] .md{display:block}.site[data-view=ai] .human{display:none}
+/* customers */
+.who{display:flex;flex-wrap:wrap;gap:10px 40px;align-items:baseline;justify-content:space-between;padding-block:26px;border-bottom:1px solid var(--line);color:var(--soft)}
+.who li{white-space:nowrap}.who ul{display:flex;flex-wrap:wrap;gap:8px 34px;color:var(--navy);font-weight:600;font-size:18px;letter-spacing:-.01em}
+/* proof */
+.pad{padding-block:clamp(48px,7.4cqw,104px)}
+.site h3{font-size:clamp(30px,4cqw,52px);max-width:19ch}
+.proof{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,5cqw,72px);margin-top:clamp(28px,4cqw,52px)}
+.meter+.meter{margin-top:34px}
+.meter>b{font-size:clamp(20px,2cqw,25px);font-weight:600;letter-spacing:-.02em;display:block;margin-bottom:12px;line-height:1.2}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px;margin-top:8px;font-size:15px}
+.track{height:44px;border-radius:8px;background:var(--mist);position:relative}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:#b9c7d6}
+.track i.on{background:var(--blue)}
+.track em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-weight:600;white-space:nowrap}
+.figs{display:grid;gap:0;align-content:start}
+.figs li{padding:16px 0;border-top:1.5px solid var(--navy);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center;line-height:1.35}
+.figs b{font-size:clamp(34px,3.9cqw,52px);line-height:1;letter-spacing:-.04em;font-weight:600;white-space:nowrap}
+.note{margin-top:28px;font-size:15px;color:var(--soft);max-width:70ch}
+/* memory */
+.mem{background:var(--mist)}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 80px minmax(0,1.15fr) 80px minmax(0,1fr);margin-top:clamp(28px,4cqw,52px)}
+.map ul{display:grid;gap:10px}
+.map li{background:#fff;border-radius:12px;min-height:56px;display:flex;align-items:center;padding:8px 18px;font-weight:500;line-height:1.25}
+.map svg{width:100%;height:100%;display:block}
+.map path{fill:none;stroke:var(--blue);stroke-width:2;vector-effect:non-scaling-stroke}
+.core{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(20px,2.4cqw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.core b{font-size:clamp(26px,2.8cqw,38px);line-height:1.04;letter-spacing:-.03em;font-weight:600}
+.core p{color:#e6eeff}
+.cap{font-size:15px;color:var(--soft);margin-bottom:10px}
+/* run */
+.run ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4cqw,52px)}
+.run li{padding:22px 22px 0 0;border-top:3px solid var(--blue);position:relative;line-height:1.45;color:var(--soft)}
+.run li::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
+.run li:last-child::before{background:var(--blue)}
+.run li b{display:block;color:var(--navy);font-weight:600;font-size:20px;letter-spacing:-.015em;margin-bottom:4px;line-height:1.2}
+.said{background:var(--pink);color:#3f0820;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.said blockquote{font-size:clamp(27px,3.7cqw,48px);line-height:1.06;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+.said p b{display:block;font-weight:600}
+.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 56px;align-items:center}
+.safe ul{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.safe li{border-top:1.5px solid var(--navy);padding:14px 0;font-weight:600;font-size:18px;line-height:1.25}
+.safe li span{display:block;font-weight:400;color:var(--soft);font-size:15px}
+.end{background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:end;justify-content:space-between}
+.end .cta{margin:0}.end p{margin-top:16px;font-size:18px;max-width:46ch;color:#eaf1ff}
+.site footer{background:var(--navy);color:#c8d7e4;display:flex;flex-wrap:wrap;gap:10px 28px;padding-block:26px;font-size:15px}
+.site footer b{color:#fff;margin-right:auto;font-weight:600;font-size:18px}
+/* pins */
+.pin{position:absolute;z-index:2;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;border:3px solid var(--pink);display:grid;place-items:center;font-weight:700;font-size:14px;text-decoration:none;line-height:1}
+.pin::after{content:"";position:absolute;inset:-8px}
+.pinned{position:relative}
+.nopins .pin{display:none}
+@container (max-width:900px){.top ul{display:none}.hero-grid,.proof,.said,.safe{grid-template-columns:minmax(0,1fr)}
+ .hero .lead{max-width:56ch}.run ol{grid-template-columns:1fr 1fr;row-gap:34px}
+ .map{grid-template-columns:minmax(0,1fr);gap:12px}.map svg{display:none}.map ul{grid-template-columns:1fr 1fr}}
+@container (max-width:520px){.top .btn{padding:0 14px}.cta .btn{flex:1 1 100%}.run ol{grid-template-columns:1fr;row-gap:0;border-left:3px solid var(--blue);margin-left:8px}
+ .run li{border:0;padding:0 0 22px 24px}.run li::before{left:-10px;top:3px}.run li:last-child{padding-bottom:0}
+ .row{grid-template-columns:minmax(0,1fr);gap:4px}.map li{padding:8px 12px;font-size:15px}.ask{display:block}.ask small{display:block;margin-top:2px}.seg{width:100%}.seg button{flex:1}
+ .tabs button{font-size:14px}.safe ul{gap:0 16px}.safe li{font-size:16px}.who{display:block}.who ul{margin-top:8px;gap:4px 22px}.switch p{flex-basis:100%}}
+/* reasons */
+.why{padding-block:clamp(48px,6vw,88px)}
+.why>h2{font-size:clamp(32px,3.8vw,48px);max-width:20ch}
+.why article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 56px;padding-block:clamp(24px,3vw,40px);border-top:1.5px solid var(--navy);align-items:center}
+.why article:first-of-type{margin-top:32px}
+.why h3{font-size:clamp(22px,2.1vw,28px);display:flex;gap:14px;line-height:1.15}
+.why h3 .pin{position:relative;flex:none;margin-top:-2px}
+.why article>div:first-child p{margin-top:10px;max-width:46ch;color:#33495b}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba>div{border-radius:14px;padding:16px 18px;background:#f4f7fa;min-height:138px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.ba>div+div{background:var(--blue);color:#fff}
+.ba small{font-size:14px;color:var(--soft)}.ba>div+div small{color:#e6eeff}
+.ba strong{font-weight:600;font-size:clamp(19px,2vw,26px);line-height:1.12;letter-spacing:-.02em}
+.depth{display:grid;gap:12px}
+.depth div{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px;font-size:15px}
+.depth ol{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.depth li{height:58px;border-radius:6px;background:#f4f7fa}
+.depth li.x{background:var(--blue)}
+.depth p{font-size:14px;color:#33495b}
+.seen{width:100%;border-collapse:collapse;background:#f4f7fa;border-radius:14px;overflow:hidden;font-size:15px;line-height:1.3}
+.seen th,.seen td{padding:11px 14px;text-align:center;border-bottom:1px solid var(--line);font-weight:400}
+.seen th:first-child{text-align:left}.seen thead th{font-weight:600}.seen tr:last-child>*{border:0}
+.seen td:last-child,.seen thead th:last-child{background:var(--blue);color:#fff}
+.icon{width:46px;height:46px;border-radius:50%;border:1.5px solid #b9c7d6;display:grid;place-items:center;font:600 15px ui-monospace,Menlo,monospace;background:#fff;color:var(--navy)}
+.mini{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.mini span{border-radius:8px;padding:5px 12px;box-shadow:inset 0 0 0 1.5px #ffffff8c}.mini span:first-child{background:#fff;color:var(--navy)}
+/* phone */
+.phone{display:grid;grid-template-columns:minmax(0,1fr) 414px;gap:32px 64px;align-items:center;padding-block:clamp(40px,5vw,72px)}
+.phone h2{font-size:clamp(32px,3.8vw,48px)}.phone p{margin-top:14px;max-width:44ch;color:#33495b}
+.device{background:var(--navy);padding:12px;border-radius:46px;box-shadow:0 30px 60px -24px #0c223399}
+.device .in{height:780px;overflow-y:auto;border-radius:35px;scrollbar-width:none;overscroll-behavior:auto}
+.device .in::-webkit-scrollbar{display:none}
+.sign{background:var(--navy);color:#d3dfe9}
+.sign .shell{padding-block:clamp(32px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px}
+.sign h2{color:#fff;font-size:clamp(24px,2.6vw,34px)}
+.sign p{max-width:60ch}.sign p+p{margin-top:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;box-shadow:0 0 0 2px var(--pink);width:max-content;max-width:calc(100vw - 32px);z-index:20}
+#toast:empty{display:none}
+@media(max-width:860px){.intro,.why article,.sign .shell{grid-template-columns:minmax(0,1fr)}.phone{grid-template-columns:minmax(0,1fr);justify-items:center}.phone>div:first-child{justify-self:start}.device{width:min(414px,100%)}}
+@media(max-width:560px){.phone{display:none}.bar nav a{display:none}.shell.wide{padding-inline:8px}.ba{grid-template-columns:minmax(0,1fr)}.ba>div{min-height:0}.seen{font-size:14px}.seen th,.seen td{padding:9px 7px}.depth div{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><span><b>Concept by Abrar A.</b> This is not Mentiora's website.</span><nav aria-label="Concept page"><a href="#why">Why these changes</a><button id="pins" aria-pressed="true">Hide notes</button></nav></div>
+<main>
+<div class="shell intro"><h1>Mentiora homepage concept</h1><p>Mentiora’s homepage keeps its refund example about four screens down, and some of its best numbers in the AI agent view. I moved both up. This is a free sample for Alexander Taboriskiy, built from facts on mentiora.ai. Notes A to D link to my reasons.</p></div>
+<div class="shell wide"><div class="frame" id="desk"></div></div>
+<div class="shell phone"><div><h2>The same page on a phone</h2><p>The refund example follows straight after the buttons, and the reading switch keeps its label. Scroll inside the phone to see the rest.</p></div><div class="device"><div class="in" id="mob" tabindex="0" role="region" aria-label="Phone version of the concept"></div></div></div>
+<div class="shell why" id="why"><h2>What I changed, and why</h2>
+<article id="a"><div><h3><span class="pin">A</span>The headline names the job</h3><p>The era of personal agents tells a support lead nothing about refunds or rebooked flights. I open with the work Mentiora finishes, and save the vision for the last section.</p></div>
+<div class="ba"><div><small>Today</small><strong>Lead customer experience into the era of personal agents, together</strong></div><div><small>Concept</small><strong>Customer requests, finished</strong></div></div></article>
+<article id="b"><div><h3><span class="pin">B</span>The refund example goes first</h3><p>It shows the agent working inside billing, and the client’s own rule making the decision. Today a buyer scrolls about four laptop screens to reach it.</p></div>
+<div class="depth"><div><span>Today</span><ol aria-hidden="true"><li></li><li></li><li></li><li></li><li class="x"></li><li></li><li></li><li></li></ol></div><div><span>Concept</span><ol aria-hidden="true"><li class="x"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div><p>Each block is one laptop screen. Blue marks where the refund example begins.</p></div></article>
+<article id="c"><div><h3><span class="pin">C</span>Buyers see the numbers too</h3><p>Hours saved, adversarial resistance and the note that results are estimates only show after someone switches the page to its AI agent view. A buyer has no reason to do that.</p></div>
+<table class="seen"><thead><tr><th scope="col">Result</th><th scope="col">Human view today</th><th scope="col">AI view today</th><th scope="col">Concept</th></tr></thead><tbody id="seen"></tbody></table></article>
+<article id="d"><div><h3><span class="pin">D</span>The switch gets a label</h3><p>Today a bare code icon opens a switch that turns the whole page into Markdown. I moved the switch under the hero and gave it one line on what it does.</p></div>
+<div class="ba"><div><small>Today</small><span class="icon" aria-label="Code icon with no label">&lt;/&gt;</span></div><div><small>Concept: read this page as</small><div class="mini"><span>A person</span><span>An AI agent</span></div></div></div></article>
+</div>
+</main>
+<footer class="sign"><div class="shell"><div><h2>Designed by Abrar A.</h2><p style="margin-top:8px">UI/UX designer for SaaS products and dashboards</p></div><div><p>Unofficial concept, made without Mentiora's involvement. Mentiora's name and its customers' names belong to their owners. The logo is left out, and names are set in plain type.</p><p>Figures, customers and the Flo Health quote come from mentiora.ai, read on December 23, 2026. Headlines, layout and the rules marked as samples are mine. The buttons inside the mockup do nothing.</p></div></div></footer>
+<div id="toast" role="status"></div>
+<script>
+{
+const cases=[
+ {tab:'Refund',ask:'“I was charged twice this month.”',via:'Chat',s:[['Knows who is asking','Signed in, account on file'],['Finds the payments','Two charges for October in billing'],['Your rule decides','Double charges are refunded without a call','rule'],['Starts the refund','The second charge goes back'],['Replies, then checks again','Confirms now, and makes sure the money arrived','last']]},
+ {tab:'Claim',ask:'A claims call, in German',via:'Phone, sample rule',s:[['Verifies the caller','During the call'],['Starts the claim report','In your claims system'],['Your rule decides','This type of claim goes to a person','rule'],['Sends the form','While the caller is still on the line'],['Hands over with a full brief','The claims team starts from the facts','last']]},
+ {tab:'Flight',ask:'“My flight was cancelled. Can you rebook me?”',via:'Chat, sample rule',s:[['Reads the booking','Finds the cancelled flight to Zurich'],['Looks for a seat','A flight at 14:35 has one'],['Your rule decides','Cancelled flights can be rebooked right away','rule'],['Books the seat','In your booking system'],['Sends the boarding pass','No queue and no call','last']]}
+];
+const channels=['Phone','Email and web forms','Website and app','WhatsApp and messaging','Customers’ own AI agents'],systems=['Helpdesk and CRM','Orders and billing','Accounts and policies','Knowledge and documents','Your own APIs'];
+const md=`# Mentiora
+
+AI agents that finish customer requests, inside the
+client's own systems and by the client's own rules.
+Mentiora builds the agents, connects them and runs them.
+
+## Example: a double charge, by chat
+1. Knows who is asking
+2. Finds two charges for October
+3. Client's rule: double charges are refunded without a call
+4. Starts the refund
+5. Replies, then checks the money arrived
+
+## Measured in production
+- Requests resolved by AI: 50-90%
+- Time to a useful answer: 10 seconds, against 3 minutes
+- Policy accuracy: 98%+
+- Adversarial resistance: 100%
+- Agent time saved: 15-25 hours per 1,000 contacts
+Estimates from selected deployments. Results vary.
+
+## Security
+SOC 2 Type II, HIPAA, GDPR, EU and Swiss hosting`;
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const lines=f=>`<svg viewBox="0 0 80 100" preserveAspectRatio="none" aria-hidden="true">${[17.7,36.3,54.9,73.5,92.1].map(y=>f?`<path d="M0 ${y}C44 ${y} 36 54.9 80 54.9"/>`:`<path d="M0 54.9C44 54.9 36 ${y} 80 ${y}"/>`).join('')}</svg>`;
+const pin=(p,l,pos)=>p?`<a class="pin" style="${pos}" href="#${l.toLowerCase()}" aria-label="Note ${l}, read the reason">${l}</a>`:'';
+const cta='<div class="cta"><button class="btn" data-x>Book a demo</button><button class="btn line" data-x>Call our AI agent</button></div>';
+function site(root,p){
+ root.innerHTML=`<div class="site" data-view="human">
+<section class="hero"><div class="top"><span class="word">mentiora</span><ul><li>Platform</li><li>Results</li><li>Security</li><li>Careers</li><li>Blog</li></ul><button class="btn" data-x>Book a demo</button></div>
+<div class="hero-grid"><div class="pinned"><h2>Customer requests, finished</h2>${pin(p,'A','left:0;top:-44px')}<p class="lead">Mentiora’s AI agents issue the refund, rebook the flight and move the delivery. They work in your systems, and your rules make the decisions.</p>${cta}</div>
+<div class="case pinned">${pin(p,'B','right:-10px;top:-14px')}<div class="tabs" role="group" aria-label="Example requests">${cases.map((c,i)=>`<button aria-pressed="${!i}">${c.tab}</button>`).join('')}</div><div class="body" aria-live="polite"></div></div></div></section>
+<section class="switch pinned">${pin(p,'D','left:18px;top:-17px')}<p><strong>Read this page as a person or an AI agent.</strong> The agent version is the same content in plain text, for assistants and crawlers.</p><div class="seg" role="group" aria-label="Read this page as"><button aria-pressed="true">A person</button><button aria-pressed="false">An AI agent</button></div></section>
+<pre class="md"></pre>
+<div class="human">
+<section class="who"><span>In use at</span><ul>${li(['Holland &amp; Barrett','finom','Flo Health','Simple','Unique'])}</ul></section>
+<section class="pad"><div class="pinned"><h3>What the agents achieve in production</h3>${pin(p,'C','left:0;top:-46px')}</div>
+<div class="proof"><div><div class="meter"><b>Time to a useful answer</b><div class="row"><span>Mentiora</span><div class="track"><i class="on" style="width:5.6%"></i><em style="left:calc(5.6% + 12px)">10 seconds</em></div></div><div class="row"><span>People alone</span><div class="track"><i style="width:100%"></i><em style="left:14px">3 minutes</em></div></div></div>
+<div class="meter"><b>Requests resolved by AI, start to finish</b><div class="row"><span>Range</span><div class="track"><i class="on" style="left:50%;width:40%"></i><em style="right:51.5%">50%</em><em style="left:91%">90%</em></div></div></div></div>
+<ul class="figs"><li><b>98%+</b><span>accuracy in following your policies</span></li><li><b>100%</b><span>adversarial resistance</span></li><li><b>15-25 h</b><span>of agent time saved per 1,000 contacts</span></li></ul></div>
+<p class="note">Mentiora’s own estimates, from selected deployments and evaluations. Results vary by use case and are not guaranteed.</p></section>
+<section class="mem pad"><h3>Every channel shares one memory of the customer</h3>
+<div class="map"><div><p class="cap">Where customers reach you</p><ul>${li(channels)}</ul></div>${lines(1)}<div class="core"><b>One customer memory, one set of rules</b><p>What a customer said on the phone is known in chat. Your teams and your agents work from the same record.</p></div>${lines(0)}<div><p class="cap">Where the work gets done</p><ul>${li(systems)}</ul></div></div></section>
+<section class="run pad"><h3>You give access. We build it and run it.</h3><ol><li><b>Connect</b>We link the systems you already use.</li><li><b>Set up</b>Agents follow your policies and terms.</li><li><b>Test and launch</b>Every change is tried in simulation first.</li><li><b>Improve weekly</b>We find what fails, fix it and prove it.</li></ol><p class="note">One enterprise client went from contract to production in a month.</p></section>
+<section class="said pad"><blockquote>“…production-grade, across safety and usefulness, faster than anything else we tried.”</blockquote><p><b>Roman Bugaev</b>CTO of Flo Health, on what Mentiora did for their AI</p></section>
+<section class="safe pad"><h3>Built for industries where a wrong answer is costly</h3><ul><li>SOC 2 Type II<span>Audited</span></li><li>HIPAA<span>Health data handling</span></li><li>GDPR<span>By design</span></li><li>EU and Swiss hosting<span>Encrypted in transit and at rest</span></li></ul></section>
+<section class="end pad"><div><h3>Bring us one request your team is tired of</h3><p>Soon your customers will send their own AI agents to ask. Yours will be ready to answer them.</p></div>${cta}</section></div>
+<footer><b>mentiora</b><span>Zurich, Switzerland</span><span>Docs</span><span>Trust Center</span><span>Status</span><span>Legal</span></footer></div>`;
+ const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)],body=q('.body'),s=q('.site');
+ q('.md').textContent=md;
+ const show=n=>{const c=cases[n];body.innerHTML=`<div class="ask"><span>${c.ask}</span><small>${c.via}</small></div><ol class="trail">${c.s.map((x,i)=>`<li class="${x[2]||''}" style="--i:${i}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>`};
+ const group=(sel,fn)=>{const b=all(sel);b.forEach((e,i)=>e.addEventListener('click',()=>{b.forEach((o,j)=>o.setAttribute('aria-pressed',i===j));fn(i)}))};
+ show(0);group('.tabs button',show);group('.seg button',i=>s.dataset.view=i?'ai':'human');
+ all('[data-x]').forEach(b=>b.addEventListener('click',say));
+}
+let t;function say(){const e=document.getElementById('toast');e.textContent='This button is part of the mockup, so it goes nowhere.';clearTimeout(t);t=setTimeout(()=>e.textContent='',2600)}
+site(document.getElementById('desk'),1);site(document.getElementById('mob'),0);
+const y='Yes',n='No';
+document.getElementById('seen').innerHTML=[['Requests resolved, answer time',y,y,y],['Adversarial resistance',n,y,y],['Agent hours saved',n,y,y],['Note that results are estimates',n,y,y]].map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(v=>`<td>${v===y?'<b>Yes</b>':'No'}</td>`).join('')}</tr>`).join('');
+const pb=document.getElementById('pins');pb.addEventListener('click',()=>{const h=document.getElementById('desk').classList.toggle('nopins');pb.textContent=h?'Show notes':'Hide notes';pb.setAttribute('aria-pressed',!h)});
+}
+</script>
+</body>
+</html>
